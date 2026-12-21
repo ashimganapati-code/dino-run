@@ -79,6 +79,7 @@
         state = 'running'; lastTime = performance.now(); hideMessage(); pauseButton.textContent = 'Ⅱ';
       }
       function jump() {
+        if (state === 'paused') { start(); return; }
         if (state === 'ready' || state === 'over') start();
         if (state === 'running' && dino.landed && !ducking) { dino.vy = -13.1; dino.landed = false; }
       }
@@ -163,7 +164,6 @@
         const offset=(elapsed*speed*12)%55; ctx.fillStyle='#c2c3b4';
         for(let x=-offset;x<W;x+=55){ctx.fillRect(x,ground+13,18,2);ctx.fillRect(x+27,ground+24,8,2)}
         obstacles.forEach(o=>o.bird?drawBird(o):drawCactus(o)); drawDino();
-        if(state==='ready') { /* Intro overlay carries the instructions. */ }
         requestAnimationFrame(render);
       }
       function frame(now) { const dt=Math.min(.04,(now-lastTime)/1000||0); lastTime=now; update(dt); requestAnimationFrame(frame); }
